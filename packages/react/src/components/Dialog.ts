@@ -16,7 +16,7 @@ export function Dialog(props: DialogProps) {
       isOpen: props.isOpen,
       onOpenChange: props.onOpenChange,
       isDismissable: props.isDismissable ?? true,
-      className: "ba-modal-overlay",
+      className: "ba-modal-overlay " + (props.overlayClassName || ""),
     },
     h(
       Modal,

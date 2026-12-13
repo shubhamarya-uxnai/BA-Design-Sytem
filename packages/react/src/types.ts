@@ -233,6 +233,7 @@ export type DialogProps = {
   title?: ReactNode;
   children?: ReactNode;
   className?: string;
+  overlayClassName?: string;
   isDismissable?: boolean;
   "aria-label"?: string;
 };
