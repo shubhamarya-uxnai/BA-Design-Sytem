@@ -1,6 +1,6 @@
 {
   "name": "@ba-design-system/workspace",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "BA Design System monorepo, sourced from Figma.",
   "type": "module",
@@ -44,5 +44,8 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
     "vite": "^7.1.7"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.50.0"
   }
 }
