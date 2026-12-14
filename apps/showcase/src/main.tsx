@@ -17,6 +17,7 @@ import {
   SegmentedProgress,
   Stepper,
   Dialog,
+  Header,
   resolveButton,
   resolveIconButton,
   resolveInput,
@@ -141,10 +142,21 @@ function App() {
   const inputVariant = useMemo(() => resolveInput(input), [input]);
 
   return <div className="showcase">
-    <header className="topbar">
-      <a className="brand" href="#top"><span className="mark">ba</span><span>BA Design System</span></a>
-      <nav><a href="#components">Components</a><a href="#code-connect">Code Connect</a><a href="https://github.com/shubhamarya-uxnai/BA-Design-Sytem">GitHub ↗</a><button className="theme-toggle" onClick={() => { setDark(!dark); document.documentElement.dataset.theme = !dark ? "dark" : "light"; }} aria-label="Toggle theme">{dark ? "☼" : "☾"}</button></nav>
-    </header>
+    <Header
+      title="BA Design System"
+      links={[
+        { label: "Components", href: "#components" },
+        { label: "Code Connect", href: "#code-connect" },
+        { label: "GitHub ↗", href: "https://github.com/shubhamarya-uxnai/BA-Design-Sytem", external: true },
+        { label: "Portfolio ↗", href: "https://bunnyarya.framer.website/", external: true },
+      ]}
+      theme={dark ? "dark" : "light"}
+      onThemeToggle={() => {
+        const next = !dark;
+        setDark(next);
+        document.documentElement.dataset.theme = next ? "dark" : "light";
+      }}
+    />
     <main id="top">
       <section className="hero"><p className="eyebrow">A shared language for what’s next</p><h1>Small parts.<br /><em>Endless possibilities.</em></h1><p className="lede">Figma-sourced foundations and React components for every BA website and web app.</p><a className="hero-link" href="#components">Explore components ↓</a></section>
       <section id="components" className="collection"><div className="section-heading"><h2>The component collection</h2><span>Exact Figma contract · live states</span></div>

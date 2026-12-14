@@ -29,6 +29,8 @@ export {
 } from "./components/Progress.ts";
 export { Select } from "./components/Select.ts";
 export { Dialog } from "./components/Dialog.ts";
+export { Header } from "./components/Header.ts";
+export { UpdatesDialog } from "./components/UpdatesDialog.ts";
 
 // Keep legacy factory exported for backward compatibility
 // @ts-expect-error The checked-in snapshot has no runtime dependency on TypeScript.

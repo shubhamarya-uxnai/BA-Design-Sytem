@@ -13,6 +13,8 @@ import {
   ProgressDonut,
   Select,
   Dialog,
+  Header,
+  UpdatesDialog,
 } from "../src/index.ts";
 
 test("Button renders Figma variant attributes and React Aria button semantics", () => {
@@ -196,4 +198,37 @@ test("Dialog returns a valid React element and renders nothing in SSR portal whe
   assert.equal(openEl.type, Dialog);
   assert.equal(openEl.props.isOpen, true);
   assert.equal(openEl.props.title, "Export");
+});
+
+test("Header renders S. mark, title, subtitle, links, and theme toggle", () => {
+  const html = renderToString(
+    React.createElement(Header, {
+      title: "BA Design System",
+      links: [
+        { label: "Components", href: "#components" },
+        { label: "Portfolio ↗", href: "https://bunnyarya.framer.website/", external: true },
+      ],
+      theme: "light",
+      onThemeToggle: () => {},
+    })
+  );
+  assert.ok(html.includes("ba-header"));
+  assert.ok(html.includes("BA Design System"));
+  assert.ok(html.includes("-by Shubham Arya"));
+  assert.ok(html.includes("Components"));
+  assert.ok(html.includes("Portfolio ↗"));
+  assert.ok(html.includes("figma-icon-button"));
+  assert.ok(html.includes("ba-header__theme-toggle"));
+  assert.ok(html.includes("ba-header__menu-btn"));
+  assert.ok(html.includes("dark_mode"));
+
+  const updatesEl = React.createElement(UpdatesDialog, {
+    isOpen: true,
+    onOpenChange: () => {},
+    projectName: "Gradient Studio",
+    repoUrl: "https://github.com/shubhamarya-uxnai/Gradient-Creator",
+    releases: [{ version: "v1.9.0", title: "React Aria", notes: "Migrated controls." }],
+  });
+  assert.equal(updatesEl.type, UpdatesDialog);
+  assert.equal(updatesEl.props.projectName, "Gradient Studio");
 });

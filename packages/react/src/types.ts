@@ -237,3 +237,34 @@ export type DialogProps = {
   isDismissable?: boolean;
   "aria-label"?: string;
 };
+
+export type HeaderLink = {
+  label: string;
+  href?: string;
+  external?: boolean;
+  onClick?: () => void;
+};
+
+export type HeaderProps = {
+  title: string;
+  subtitle?: string;
+  href?: string;
+  links?: HeaderLink[];
+  theme?: "light" | "dark";
+  onThemeToggle?: () => void;
+  className?: string;
+};
+
+export type ReleaseEntry = {
+  version: string;
+  title: string;
+  notes: string;
+};
+
+export type UpdatesDialogProps = {
+  isOpen: boolean;
+  onOpenChange: (isOpen: boolean) => void;
+  projectName: string;
+  repoUrl?: string;
+  releases: ReleaseEntry[];
+};

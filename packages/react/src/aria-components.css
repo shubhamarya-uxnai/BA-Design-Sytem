@@ -32,7 +32,6 @@
   font-size: var(--va-screen-size-switch-font-size-body-m);
   line-height: 1.4;
   cursor: pointer;
-  outline: none;
   box-sizing: border-box;
 }
 
@@ -99,7 +98,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--va-screen-size-switch-gap-xs);
-  outline: none;
   margin: 0;
   padding: 0;
 }
@@ -112,7 +110,6 @@
   font-size: var(--va-screen-size-switch-font-size-body-s);
   line-height: 1.4;
   cursor: pointer;
-  outline: none;
   user-select: none;
 }
 
@@ -167,7 +164,6 @@
   background: var(--va-semantic-color-tokens-background-neutral-raised);
   color: var(--va-semantic-color-tokens-foreground-neutral-default);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.2);
-  outline: none;
   box-sizing: border-box;
 }
 
@@ -176,7 +172,6 @@
   flex-direction: column;
   gap: var(--va-screen-size-switch-gap-m);
   padding: var(--va-screen-size-switch-gap-l);
-  outline: none;
   font-family: var(--va-typography-font-family-body);
 }
 
@@ -204,17 +199,395 @@
   color: var(--va-semantic-color-tokens-foreground-neutral-default);
 }
 
-/* React Aria data-focus-visible parity with :focus-visible */
+/* Universal React Aria Focus-Visible Layer (never zeroed for keyboard focus) */
 
-.figma-button.figma-button[data-focus-visible="true"] > .figma-focus,
-.figma-icon-button.figma-icon-button[data-focus-visible="true"] > .figma-focus,
-.figma-input[data-focus-visible="true"] .figma-focus,
-.figma-input:has([data-focus-visible="true"]) .figma-focus {
-  display: block;
+.figma-button:focus:not(:focus-visible):not([data-focus-visible="true"]),
+.figma-icon-button:focus:not(:focus-visible):not([data-focus-visible="true"]),
+.figma-input__input:focus:not(:focus-visible):not([data-focus-visible="true"]),
+.ba-select__trigger:focus:not(:focus-visible):not([data-focus-visible]),
+.ba-select__listbox:focus,
+.ba-select__option:focus:not(:focus-visible):not([data-focused]),
+.ba-modal:focus,
+.ba-dialog:focus:not(:focus-visible) {
+  outline: none;
 }
 
+/* Keep static Figma focus element only for non-interactive showcase snapshots */
+.figma-button[data-focus-visible="true"] > .figma-focus,
+.figma-icon-button[data-focus-visible="true"] > .figma-focus,
+.figma-input[data-focus-visible="true"] .figma-focus {
+  display: none;
+}
+
+.figma-button:focus-visible,
+.figma-button[data-focus-visible="true"],
+.figma-icon-button:focus-visible,
+.figma-icon-button[data-focus-visible="true"],
+.figma-selection:has(.figma-selection__native:focus-visible) .figma-selection__hit,
 .figma-selection[data-focus-visible="true"] .figma-selection__hit,
-.figma-selection:has([data-focus-visible="true"]) .figma-selection__hit {
-  outline: var(--va-screen-size-switch-stroke-default) solid var(--va-semantic-color-tokens-border-primary);
-  outline-offset: -1px;
+.ba-header__brand:focus-visible,
+.ba-header__link:focus-visible,
+.ba-header-drawer__link:focus-visible,
+.ba-updates__repo-link:focus-visible {
+  outline: 2px solid var(--va-semantic-color-tokens-border-primary);
+  outline-offset: 2px;
+}
+
+.figma-input__shell:focus-within,
+.figma-input[data-focus-visible="true"] .figma-input__shell {
+  outline: 2px solid var(--va-semantic-color-tokens-border-primary);
+  outline-offset: 2px;
+}
+
+.ba-select__option[data-focused],
+.ba-select__option:focus-visible,
+.ba-dialog:focus-visible {
+  outline: 2px solid var(--va-semantic-color-tokens-border-primary);
+  outline-offset: -2px;
+}
+
+/* Shared BA Header (Figma node 2065:270) */
+
+.ba-header {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px clamp(16px, 5vw, 100px);
+  background: var(--va-semantic-color-tokens-background-neutral-page);
+  border-bottom: 1px solid var(--va-semantic-color-tokens-border-subtle);
+  box-sizing: border-box;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.ba-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.ba-header__mark {
+  display: block;
+  flex: none;
+}
+
+.ba-header__titles {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.ba-header__title {
+  font-family: var(--va-typography-font-family-title, "The Seasons", Georgia, serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: #700025;
+}
+
+.ba-header__subtitle {
+  font-family: var(--va-typography-font-family-title, "The Seasons", Georgia, serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--va-semantic-color-tokens-foreground-neutral-default);
+}
+
+.ba-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ba-header__links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-right: 12px;
+}
+
+.ba-header__link {
+  font-family: var(--va-typography-font-family-body, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #700025;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ba-header__link:hover {
+  text-decoration: underline;
+}
+
+.ba-header__menu-btn {
+  display: none;
+}
+
+[data-theme="dark"] .ba-header__title,
+[data-theme="dark"] .ba-header__link,
+[data-theme="dark"] .ba-header-drawer__title,
+[data-theme="dark"] .ba-header-drawer__link {
+  color: var(--va-color-themes-primary-300, #e888a2);
+}
+
+@media (max-width: 900px) {
+  .ba-header__links {
+    display: none;
+  }
+
+  .ba-header__menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .ba-header__title {
+    font-size: 20px;
+  }
+
+  .ba-header__subtitle {
+    display: none;
+  }
+}
+
+/* Header Mobile Navigation Drawer */
+
+.ba-modal-overlay.ba-header-drawer-overlay {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+
+.ba-modal.ba-header-drawer {
+  width: min(320px, 85vw);
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid var(--va-semantic-color-tokens-border-subtle);
+  background: var(--va-semantic-color-tokens-background-neutral-page);
+}
+
+.ba-header-drawer .ba-dialog {
+  padding: 20px 24px;
+  gap: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.ba-header-drawer .ba-dialog__body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 16px;
+}
+
+.ba-header-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--va-semantic-color-tokens-border-subtle);
+}
+
+.ba-header-drawer__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ba-header-drawer__title {
+  font-family: var(--va-typography-font-family-title, "The Seasons", Georgia, serif);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #700025;
+}
+
+.ba-header-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding-top: 8px;
+  text-align: left;
+}
+
+.ba-header-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--va-screen-size-switch-corner-radius-m, 8px);
+  font-family: var(--va-typography-font-family-body, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  color: #700025;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.ba-header-drawer__link:hover {
+  background: var(--va-semantic-color-tokens-background-neutral-raised);
+}
+
+.ba-header__link--button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--va-typography-font-family-body, "Instrument Sans", sans-serif);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #700025;
+  white-space: nowrap;
+}
+
+.ba-header__link--button:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .ba-header__link--button {
+  color: var(--va-color-themes-primary-300, #e888a2);
+}
+
+.ba-header-drawer__link.ba-header__link--button {
+  padding: 0 12px;
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Shared Updates Changelog Modal Page */
+
+.ba-modal-overlay.ba-updates-overlay {
+  padding: var(--va-screen-size-switch-gap-l, 24px);
+}
+
+.ba-modal.ba-updates-page {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  background: var(--va-semantic-color-tokens-background-neutral-page);
+  border: 1px solid var(--va-semantic-color-tokens-border-subtle);
+  border-radius: var(--va-screen-size-switch-corner-radius-l, 12px);
+}
+
+.ba-updates-page .ba-dialog {
+  padding: 28px clamp(20px, 4vw, 36px);
+  gap: 20px;
+}
+
+.ba-updates__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--va-semantic-color-tokens-border-subtle);
+}
+
+.ba-updates__eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--va-semantic-color-tokens-foreground-neutral-subtle);
+}
+
+.ba-updates__heading {
+  margin: 0;
+  font-family: var(--va-typography-font-family-title, "The Seasons", Georgia, serif);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--va-semantic-color-tokens-foreground-neutral-default);
+}
+
+.ba-updates__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ba-updates__item {
+  padding: 16px 18px;
+  border-radius: var(--va-screen-size-switch-corner-radius-m, 8px);
+  border: 1px solid var(--va-semantic-color-tokens-border-subtle);
+  background: var(--va-semantic-color-tokens-background-neutral-default);
+}
+
+.ba-updates__item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.ba-updates__version {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--va-semantic-color-tokens-background-primary-default);
+  color: var(--va-semantic-color-tokens-foreground-inverse-default);
+}
+
+.ba-updates__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--va-semantic-color-tokens-foreground-neutral-default);
+}
+
+.ba-updates__notes {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--va-semantic-color-tokens-foreground-neutral-subtle);
+}
+
+.ba-updates__footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--va-semantic-color-tokens-border-subtle);
+}
+
+.ba-updates__repo-link {
+  font-size: 14px;
+  color: var(--va-color-themes-primary-600, #820e2d);
+  text-decoration: none;
+}
+
+.ba-updates__repo-link:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .ba-updates__repo-link {
+  color: var(--va-color-themes-primary-300, #e888a2);
 }
